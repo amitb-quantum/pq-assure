@@ -96,7 +96,9 @@ pq-assure verify demo/evidence/github/receipt.json --evidence demo/evidence/gith
 `demo/public.json` ships beside the receipts, so by itself this shows they are consistent, not
 who made them.
 
-## Before publishing this folder
+## Session secrets in this folder
 
-The dumps and text files contain session secrets of these test connections. They carried no
-application data, but secret scanners may flag them.
+The `.out` text files of the TLS 1.2 handshakes contain master keys of these test connections.
+The connections carried no application data and are over, but secret scanners may flag them. The
+`.msg` dumps do not contain those keys. The files stay unchanged because the receipts hold their
+hashes. Later versions do not store them.

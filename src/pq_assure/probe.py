@@ -4,6 +4,7 @@ import os
 import platform
 import re
 import subprocess
+import tempfile
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
@@ -108,6 +109,24 @@ def _tools(openssl: str) -> dict[str, str]:
     }
 
 
+# SPEC.md Amendment 3: the only lines of standard output that are stored. Naming what is kept,
+# not what is removed, means a secret printed under an unfamiliar label is dropped as well.
+_KEPT = re.compile(
+    rb"CONNECTED\([0-9A-F]{8}\)"
+    rb"|New, [A-Za-z0-9.()]+, Cipher is [A-Za-z0-9_()-]+"
+    rb"|Protocol: TLSv[0-9.]+"
+    rb"|Negotiated TLS1\.3 group: [A-Za-z0-9_<>-]+"
+    rb"|Peer Temp Key: [A-Za-z0-9_, ()-]+"
+    rb"|Peer signature type: [A-Za-z0-9_+.-]+"
+    rb"|SSL handshake has read [0-9]+ bytes and written [0-9]+ bytes"
+    rb"|Verify return code: [0-9]+ \([A-Za-z0-9 ,.'()-]+\)"
+)
+
+
+def reduce_output(data: bytes) -> bytes:
+    return b"".join(line + b"\n" for line in data.split(b"\n") if _KEPT.fullmatch(line))
+
+
 def _read_bounded(path: Path) -> bytes:
     """Read an evidence file, cutting it to the size limit before it is hashed."""
     if path.stat().st_size > MAX_FILE:
@@ -128,7 +147,8 @@ def _handshake(
     command = [openssl, "s_client", "-connect", f"{target['host']}:{target['port']}"]
     command += ["-servername", target["sni"], "-msg", "-msgfile", str(msg), *OFFERS[kind]]
     started = records.now()
-    with out.open("wb") as stdout, err.open("wb") as stderr:
+    # the raw standard output holds session secrets, so it never gets a name on disk
+    with tempfile.TemporaryFile() as stdout, err.open("wb") as stderr:
         try:
             subprocess.run(
                 command,
@@ -143,6 +163,8 @@ def _handshake(
             pass  # whatever reached the dump is the evidence
         except OSError as exc:
             raise GateError("OPENSSL_UNAVAILABLE") from exc
+        stdout.seek(0)
+        out.write_bytes(reduce_output(stdout.read(MAX_FILE)))
     return {
         "kind": kind,
         "rep": rep,

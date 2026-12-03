@@ -123,9 +123,10 @@ def test_interrupted_run_leaves_no_receipt(keys: Keys, tmp_path: Path) -> None:
 def test_oversized_output_is_cut_before_hashing(keys: Keys, tmp_path: Path) -> None:
     openssl = fake_openssl(tmp_path / "bin", "huge")
     run = probe(tmp_path, keys, claim_dict(8443, [P1]), "--openssl", openssl)
-    entry = run.receipt["handshakes"][0]["files"][1]
-    assert entry["name"] == "h1-r01.out"
-    assert entry["bytes"] == (run.evidence / "h1-r01.out").stat().st_size == 1_048_576
+    entry = run.receipt["handshakes"][0]["files"][2]
+    assert entry["name"] == "h1-r01.err"
+    assert entry["bytes"] == (run.evidence / "h1-r01.err").stat().st_size == 1_048_576
+    assert (run.evidence / "h1-r01.out").read_bytes() == b""
     assert verify(run, keys) == 0
 
 

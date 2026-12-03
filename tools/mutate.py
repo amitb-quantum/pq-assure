@@ -143,6 +143,9 @@ MUTANTS: list[tuple[str, str, str, str]] = [
     ("missing ML-KEM groups ignored", P, "            if not missing:\n", "            if True:\n"),
     ("unsuitable client probes anyway", P, "        raise UnsupportedClient(problem)\n",
      "        pass\n"),
+    ("raw output stored", P, "out.write_bytes(reduce_output(stdout.read(MAX_FILE)))",
+     "out.write_bytes(stdout.read(MAX_FILE))"),
+    ("partial lines kept", P, "if _KEPT.fullmatch(line))", "if _KEPT.search(line))"),
     ("claim with only P4 allowed", M,
      '            raise ValueError("no adjudicated predicate")', "            pass"),
     ("two repetitions allowed", M, "Field(ge=3, le=20)] = 5", "Field(ge=2, le=20)] = 5"),
@@ -156,7 +159,7 @@ def run(mutant: tuple[str, str, str, str] | None) -> tuple[str, int, str]:
             ROOT,
             copy,
             ignore=shutil.ignore_patterns(
-                ".git", "__pycache__", "*.egg-info", ".*_cache", "keys", "runs", "demo"
+                ".git", "__pycache__", "*.egg-info", ".*_cache", "keys", "runs", "private"
             ),
         )
         name = "control (no change)"

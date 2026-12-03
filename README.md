@@ -77,6 +77,12 @@ Three public websites were tested once each on 2026-12-03, after predictions wer
 their evidence in [demo/evidence/](demo/evidence/). All completed handshakes, so the demo did not
 exercise refusals; those are tested only against local servers.
 
+**Session secrets in the v0.1 evidence.** The `.out` text files of the TLS 1.2 handshakes in
+`demo/evidence/` contain master keys. They belong to short test connections that carried no
+application data and are over. The files are left as they are because the signed receipts hold
+their hashes. From version 0.1.1 the prober stores only a short summary of that text, with no
+keys (SPEC.md, Amendment 3).
+
 ## Quick start
 
 Needs Linux, Conda, and an OpenSSL 3.5 or newer with ML-KEM groups at `/usr/bin/openssl`

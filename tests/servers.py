@@ -172,6 +172,7 @@ if mode == "kill-parent-on-third" and count == 3:
     os.kill(os.getppid(), signal.SIGKILL)
 if mode == "huge":
     sys.stdout.write("x" * (2 * 1024 * 1024))
+    sys.stderr.write("x" * (2 * 1024 * 1024))
     sys.exit(0)
 if mode == "hang":
     time.sleep(30)

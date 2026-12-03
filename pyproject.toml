@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pq-assure"
-version = "0.1.0"
+version = "0.1.1"
 description = "Adjudicate frozen post-quantum migration claims about TLS endpoints, with signed receipts"
 requires-python = ">=3.12"
 dependencies = ["cryptography==49.0.0", "pydantic==2.12.5"]

@@ -408,6 +408,36 @@ pq-assure: error: OPENSSL_UNSUPPORTED: requires OpenSSL ≥ 3.5 with ML-KEM grou
 `<what>` is the version line, followed by the missing group names if the version is new enough.
 A client that cannot be run at all is still `OPENSSL_UNAVAILABLE`.
 
+### Amendment 3 (pq-assure 0.1.1): text output is reduced before it is stored
+
+**Why.** OpenSSL's standard output prints session secrets: the master key of each completed TLS
+1.2 handshake, and resumption keys when a TLS 1.3 session ticket arrives. Verdicts never use it.
+This corrects the last sentence of section 11: in the v0.1 demo the master keys are in `.out`
+files, not in the `.msg` dumps.
+
+**Change to section 11.** The prober reads standard output into an unnamed temporary file and
+writes to `.out` only the whole lines that match one of these forms, in their original order.
+Everything else is dropped.
+
+| Kept line |
+|-----------|
+| `CONNECTED(<8 hex digits>)` |
+| `New, <version>, Cipher is <name>` |
+| `Protocol: TLS<version>` |
+| `Negotiated TLS1.3 group: <name>` |
+| `Peer Temp Key: <description>` |
+| `Peer signature type: <name>` |
+| `SSL handshake has read <n> bytes and written <n> bytes` |
+| `Verify return code: <n> (<text>)` |
+
+The list names what is kept, not what is removed, so a secret OpenSSL prints under a new label is
+dropped too. The kept lines still allow the comparison with OpenSSL's own summary that limitation
+12 asks for. `.msg` and `.err` are stored as before.
+
+**Not an evidence format change.** The same three files exist per handshake, the receipt schema
+is unchanged, and `verify` only hashes `.out`. Receipts made by 0.1.0 verify unchanged, and 0.1.0
+can verify receipts made by 0.1.1.
+
 ## 15. Threat model and limitations
 
 What a verified receipt shows: the holder of the signing key states that, for this frozen claim,

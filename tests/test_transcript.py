@@ -25,6 +25,7 @@ from servers import (
     tcp_server,
 )
 
+from pq_assure.probe import reduce_output
 from pq_assure.transcript import Outcome, classify
 
 pytestmark = pytest.mark.functional
@@ -253,20 +254,20 @@ def test_agrees_with_openssl_summary(
             env=CLIENT_ENV,
             stdin=subprocess.DEVNULL,
             capture_output=True,
-            text=True,
             timeout=10,
         )
     result = read(msg.read_bytes(), kind)
-    summary = re.search(r"^New, (TLSv[0-9.]+|\(NONE\)),", done.stdout, re.M)
+    kept = reduce_output(done.stdout).decode()
+    summary = re.search(r"^New, (TLSv[0-9.]+|\(NONE\)),", kept, re.M)
     assert summary is not None
     versions = {"TLSv1.3": "0304", "TLSv1.2": "0303", "TLSv1": "0301", "(NONE)": None}
     assert result.tls_version == versions[summary[1]]
     assert (result.status == "COMPLETED") == (summary[1] != "(NONE)")
     if result.tls_version == "0304":
-        named = re.search(r"Negotiated TLS1\.3 group: (\S+)", done.stdout)
-        temp = re.search(r"Peer Temp Key: (X25519)", done.stdout)
+        named = re.search(r"Negotiated TLS1\.3 group: (\S+)", kept)
+        temp = re.search(r"Peer Temp Key: (X25519)", kept)
         name = named[1] if named else (temp[1] if temp else None)
-        assert name is not None, done.stdout
+        assert name is not None, kept
         assert result.group == NAMES[name]
 
 
