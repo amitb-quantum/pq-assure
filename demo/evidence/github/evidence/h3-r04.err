@@ -1,0 +1,8 @@
+Connecting to 172.182.252.133
+depth=2 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root E46
+verify return:1
+depth=1 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36
+verify return:1
+depth=0 CN=github.com
+verify return:1
+DONE

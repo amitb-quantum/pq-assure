@@ -19,3 +19,6 @@ keys/
 runs/
 /evidence/
 /receipts/
+
+# Owner-only drafts (reports, marketing copy), never committed
+private/

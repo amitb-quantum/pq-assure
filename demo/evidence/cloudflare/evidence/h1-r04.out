@@ -1,0 +1,60 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:CN=www.cloudflare.com
+   i:C=US, O=Google Trust Services, CN=WE1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Nov 16 17:06:07 2026 GMT; NotAfter: Feb 14 18:06:04 2027 GMT
+ 1 s:C=US, O=Google Trust Services, CN=WE1
+   i:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 09:00:00 2023 GMT; NotAfter: Feb 20 14:00:00 2029 GMT
+ 2 s:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   i:C=BE, O=GlobalSign nv-sa, OU=Root CA, CN=GlobalSign Root CA
+   a:PKEY: EC, (secp384r1); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Nov 15 03:43:21 2023 GMT; NotAfter: Jan 28 00:00:42 2028 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDtzCCA16gAwIBAgIRAL4SKi1FEwzzDlMBv/s5//4wCgYIKoZIzj0EAwIwOzEL
+MAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEMMAoG
+A1UEAxMDV0UxMB4XDTI2MTExNjE3MDYwN1oXDTI3MDIxNDE4MDYwNFowHTEbMBkG
+A1UEAxMSd3d3LmNsb3VkZmxhcmUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+QgAEkebVLVy3qHVtn9COskhvxtHqvSg6z0w7epe1hsdT7CeAcAUfapcU2JTNcqzq
+9H9IcbsZ82A4OzXYEAJOMp87JqOCAl8wggJbMA4GA1UdDwEB/wQEAwIHgDATBgNV
+HSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBRPdhsTenVl
+8TVB4Y3Nsuc7QaWMKTAfBgNVHSMEGDAWgBSQd5I1Z8T/qMyp5nvZgHl7zJP5ODA1
+BggrBgEFBQcBAQQpMCcwJQYIKwYBBQUHMAKGGWh0dHA6Ly9pLnBraS5nb29nL3dl
+MS5jcnQwUQYDVR0RBEowSIISd3d3LmNsb3VkZmxhcmUuY29tghdiZXRhLnd3dy5j
+bG91ZGZsYXJlLmNvbYIZKi5iZXRhLnd3dy5jbG91ZGZsYXJlLmNvbTATBgNVHSAE
+DDAKMAgGBmeBDAECATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29v
+Zy93ZTEvN2IxMFdQT2FDbE0uY3JsMIIBDQYKKwYBBAHWeQIEAgSB/gSB+wD5AHcA
+TGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYAAAGh5Ymv0AAABAMASDBG
+AiEAgJfqsWhv8x3wOjWXdP8PhodTSynubqqQIgcOS+UiXxkCIQDlJG2cD2BQ7gg2
+GwSXoEO/wxPrxofvn9rJlQKa+XT5yQB+AKKBABhzThduHUfglUDzgbpUZpfNY6hD
+UHFuuAlO2vENAAABoeWJsJUACAAABQBHr0ydBAMARzBFAiEAhioSunWYFWLPAPL7
+/qMGTP4fPHVpKk8IjdU+FR0vrlcCIHsA7aHXjpfe7I7xEm80lfoOJGENgaoTNlvO
+K/SntV4KMAoGCCqGSM49BAMCA0cAMEQCICGbomFreDLb4PJ6nKgAi6EYfYrlrB5d
+kdc/UAq/jYXpAiBXIfc/ZmoEpD5CglpXIliC1ubRmztRxJcO9KhW03IWzg==
+-----END CERTIFICATE-----
+subject=CN=www.cloudflare.com
+issuer=C=US, O=Google Trust Services, CN=WE1
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 3930 bytes and written 1659 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---

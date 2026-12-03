@@ -70,6 +70,13 @@ scanners describes the category in general; individual products were not evaluat
 | Rechecking later | Usually by scanning again | Recomputed offline from the saved messages |
 | Use together | Finds what to make claims about | Adjudicates a claim; can attach a scan as secondary evidence |
 
+## Public demo
+
+Three public websites were tested once each on 2026-12-03, after predictions were committed:
+[predictions](demo/predictions.md), [results](demo/results.md), and the signed receipts with
+their evidence in [demo/evidence/](demo/evidence/). All completed handshakes, so the demo did not
+exercise refusals; those are tested only against local servers.
+
 ## Quick start
 
 Needs Linux, Conda, and an OpenSSL 3.5 or newer with ML-KEM groups at `/usr/bin/openssl`

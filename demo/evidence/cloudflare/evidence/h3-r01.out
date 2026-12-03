@@ -1,0 +1,86 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:CN=www.cloudflare.com
+   i:C=US, O=Google Trust Services, CN=WE1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Nov 16 17:06:07 2026 GMT; NotAfter: Feb 14 18:06:04 2027 GMT
+ 1 s:C=US, O=Google Trust Services, CN=WE1
+   i:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 09:00:00 2023 GMT; NotAfter: Feb 20 14:00:00 2029 GMT
+ 2 s:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   i:C=BE, O=GlobalSign nv-sa, OU=Root CA, CN=GlobalSign Root CA
+   a:PKEY: EC, (secp384r1); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Nov 15 03:43:21 2023 GMT; NotAfter: Jan 28 00:00:42 2028 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDtzCCA16gAwIBAgIRAL4SKi1FEwzzDlMBv/s5//4wCgYIKoZIzj0EAwIwOzEL
+MAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEMMAoG
+A1UEAxMDV0UxMB4XDTI2MTExNjE3MDYwN1oXDTI3MDIxNDE4MDYwNFowHTEbMBkG
+A1UEAxMSd3d3LmNsb3VkZmxhcmUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+QgAEkebVLVy3qHVtn9COskhvxtHqvSg6z0w7epe1hsdT7CeAcAUfapcU2JTNcqzq
+9H9IcbsZ82A4OzXYEAJOMp87JqOCAl8wggJbMA4GA1UdDwEB/wQEAwIHgDATBgNV
+HSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBRPdhsTenVl
+8TVB4Y3Nsuc7QaWMKTAfBgNVHSMEGDAWgBSQd5I1Z8T/qMyp5nvZgHl7zJP5ODA1
+BggrBgEFBQcBAQQpMCcwJQYIKwYBBQUHMAKGGWh0dHA6Ly9pLnBraS5nb29nL3dl
+MS5jcnQwUQYDVR0RBEowSIISd3d3LmNsb3VkZmxhcmUuY29tghdiZXRhLnd3dy5j
+bG91ZGZsYXJlLmNvbYIZKi5iZXRhLnd3dy5jbG91ZGZsYXJlLmNvbTATBgNVHSAE
+DDAKMAgGBmeBDAECATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29v
+Zy93ZTEvN2IxMFdQT2FDbE0uY3JsMIIBDQYKKwYBBAHWeQIEAgSB/gSB+wD5AHcA
+TGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYAAAGh5Ymv0AAABAMASDBG
+AiEAgJfqsWhv8x3wOjWXdP8PhodTSynubqqQIgcOS+UiXxkCIQDlJG2cD2BQ7gg2
+GwSXoEO/wxPrxofvn9rJlQKa+XT5yQB+AKKBABhzThduHUfglUDzgbpUZpfNY6hD
+UHFuuAlO2vENAAABoeWJsJUACAAABQBHr0ydBAMARzBFAiEAhioSunWYFWLPAPL7
+/qMGTP4fPHVpKk8IjdU+FR0vrlcCIHsA7aHXjpfe7I7xEm80lfoOJGENgaoTNlvO
+K/SntV4KMAoGCCqGSM49BAMCA0cAMEQCICGbomFreDLb4PJ6nKgAi6EYfYrlrB5d
+kdc/UAq/jYXpAiBXIfc/ZmoEpD5CglpXIliC1ubRmztRxJcO9KhW03IWzg==
+-----END CERTIFICATE-----
+subject=CN=www.cloudflare.com
+issuer=C=US, O=Google Trust Services, CN=WE1
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2996 bytes and written 424 bytes
+Verification: OK
+---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-CHACHA20-POLY1305
+Protocol: TLSv1.2
+Server public key is 256 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-CHACHA20-POLY1305
+    Session-ID: 7417FEA1BBD400A9C749CDB7CF2A1A2816510C4A2DE0635CB7A227A02102739D
+    Session-ID-ctx: 
+    Master-Key: 4F2D5007E7FFB1A16F0C894984D48543D9C347D04D77E5605671431039F09788A36D9D7BD4760C3FC1FABC9F042CBDF0
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 64800 (seconds)
+    TLS session ticket:
+    0000 - b0 09 8a 06 d2 27 c0 c7-cc 45 f9 49 23 77 09 a6   .....'...E.I#w..
+    0010 - 91 ad 3a 83 10 3a 32 a3-08 f5 c5 9e 00 ca 66 f1   ..:..:2.......f.
+    0020 - a5 5d 33 14 be e9 37 c3-ec dd 94 5a 21 6d b4 c7   .]3...7....Z!m..
+    0030 - 58 bd 12 f5 f8 2a d1 74-2c 46 fd 9b e2 7f 2a 76   X....*.t,F....*v
+    0040 - 5f ed fa 46 a0 32 f2 b2-b4 01 00 37 f0 07 0e 75   _..F.2.....7...u
+    0050 - 4b b3 69 78 3d 30 50 a1-51 d5 c5 90 7c 3b 35 2d   K.ix=0P.Q...|;5-
+    0060 - a1 29 30 54 6c 4a f9 e8-3b 1d 73 87 84 af e2 5f   .)0TlJ..;.s...._
+    0070 - 50 d4 1b 88 12 3c 0d af-89 a9 b2 75 8f 6f 64 e0   P....<.....u.od.
+    0080 - 18 e6 aa ca 94 e6 2c 02-bc 1a 69 09 8a 1c e8 1a   ......,...i.....
+    0090 - c4 33 b7 27 c8 c1 d5 4d-67 e6 0f 7a bd ac 3a 97   .3.'...Mg..z..:.
+    00a0 - 15 bf c5 83 3b 66 0d 42-9b b9 28 83 e0 21 ac 72   ....;f.B..(..!.r
+    00b0 - dd 14 54 bb f8 71 1e 0f-75 7d 2e 03 66 91 55 9e   ..T..q..u}..f.U.
+
+    Start Time: 1796320028
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---

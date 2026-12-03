@@ -1,0 +1,8 @@
+Connecting to 142.251.152.119
+depth=2 C=US, O=Google Trust Services LLC, CN=GTS Root R4
+verify return:1
+depth=1 C=US, O=Google Trust Services, CN=WE2
+verify return:1
+depth=0 CN=www.google.com
+verify return:1
+DONE

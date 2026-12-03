@@ -1,0 +1,88 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:CN=www.google.com
+   i:C=US, O=Google Trust Services, CN=WE2
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Nov  3 08:29:37 2026 GMT; NotAfter: Jan 26 08:29:36 2027 GMT
+ 1 s:C=US, O=Google Trust Services, CN=WE2
+   i:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 09:00:00 2023 GMT; NotAfter: Feb 20 14:00:00 2029 GMT
+ 2 s:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   i:C=BE, O=GlobalSign nv-sa, OU=Root CA, CN=GlobalSign Root CA
+   a:PKEY: EC, (secp384r1); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Nov 15 03:43:21 2023 GMT; NotAfter: Jan 28 00:00:42 2028 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDezCCAyGgAwIBAgIRAMM1JZXfH0XRCTm7UQT/YP4wCgYIKoZIzj0EAwIwOzEL
+MAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEMMAoG
+A1UEAxMDV0UyMB4XDTI2MTEwMzA4MjkzN1oXDTI3MDEyNjA4MjkzNlowGTEXMBUG
+A1UEAxMOd3d3Lmdvb2dsZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASb
+meTIfMbVkkOsMfL0el+9Jf1af9JzW4bRaU1bIhwlPEMJAIGztGNRWX+iBw0rUPfS
+2pvGXY8cRMiTVXAnKqj6o4ICJjCCAiIwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQM
+MAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFAoeBUasF1II4/cY
+8WoXOg0IFXo5MB8GA1UdIwQYMBaAFHW+xHeuifZEN33PsWgfHRrr3DRZMDUGCCsG
+AQUFBwEBBCkwJzAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd2UyLmNy
+dDAZBgNVHREEEjAQgg53d3cuZ29vZ2xlLmNvbTATBgNVHSAEDDAKMAgGBmeBDAEC
+ATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29vZy93ZTIvNjRPVUlW
+enBaVjQuY3JsMIIBDAYKKwYBBAHWeQIEAgSB/QSB+gD4AHUAABpdGhwtk3W2SFV4
++C9xoa5u7zl9KXyK4xV7yt7hoB4AAAGhoL4j0QAABAMARjBEAiB6kH7xJagqp9pP
+tgNFAQIk4kL8oD4nNvLH67sGSCAFlQIgWKLFAR9t3dOftzYMviLYZXr/7CDeekZb
+2wh8BF2i7v0AfwCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaGg
+via+AAgAAAUANkr8lQQDAEgwRgIhAKzIupFAMrVS04pJblix0b++Z5lUisb+vAg5
+YgDIKd0vAiEAuv85L+UCQvDGWJM2dfQo5PSpwdJ+KOoU++8MESVLkR0wCgYIKoZI
+zj0EAwIDSAAwRQIhANgB/HZu2OAqI8HV4YXjX/866VzvdZL+eB0T+nxUv9s4AiAr
+CAkdIf/+mZPOajPqYjYs/UzhWrnAMKfxIFDcO30/3Q==
+-----END CERTIFICATE-----
+subject=CN=www.google.com
+issuer=C=US, O=Google Trust Services, CN=WE2
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2968 bytes and written 420 bytes
+Verification: OK
+---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-CHACHA20-POLY1305
+Protocol: TLSv1.2
+Server public key is 256 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-CHACHA20-POLY1305
+    Session-ID: 949A1CE75467296DCD2CF933438A5CB9344189683593A0240EABD676BF537414
+    Session-ID-ctx: 
+    Master-Key: AFBE423273E07B40E65A53641C886C947A30EBAE061A442FE182E775B958C14C1896B8F94C739B1E87986A4F283F005C
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 100800 (seconds)
+    TLS session ticket:
+    0000 - 02 33 20 55 31 0d 5c 12-57 2a d2 7a 5f a3 0b 86   .3 U1.\.W*.z_...
+    0010 - 14 04 94 b8 90 53 0c aa-6b 03 3e 67 e7 18 27 9d   .....S..k.>g..'.
+    0020 - 80 01 f8 b5 37 06 5a 73-87 09 c9 16 9b 13 c6 31   ....7.Zs.......1
+    0030 - 8d e8 83 88 46 71 ef ab-d6 1e 4e c0 1f 87 77 bc   ....Fq....N...w.
+    0040 - 58 78 42 41 86 63 33 14-33 50 4f 1d ad fd 38 25   XxBA.c3.3PO...8%
+    0050 - 93 47 95 36 fb 99 11 57-35 aa f5 45 9e 94 97 07   .G.6...W5..E....
+    0060 - 1c 92 6a a1 e2 dc 13 c0-d1 7b 02 92 6f 18 bd ea   ..j......{..o...
+    0070 - ca e7 e9 f8 49 ea ca e8-d8 6a b6 2e 06 2c c0 d7   ....I....j...,..
+    0080 - 4e 31 25 24 41 5c 95 53-2d 38 f6 4b ea ef 5a 88   N1%$A\.S-8.K..Z.
+    0090 - 34 92 99 0a 9b c5 de b3-0b 44 0c 60 ba f0 0f 04   4........D.`....
+    00a0 - 4e 4d 79 42 6c 4e 49 95-8e 6d 2d 0b 44 d0 d6 ab   NMyBlNI..m-.D...
+    00b0 - 86 bc fd c8 50 74 7e b1-53 62 c8 90 92 02 19 02   ....Pt~.Sb......
+    00c0 - c2 94 e5 00 31 94 d4 da-eb e2 92 44 76 14 e1 76   ....1......Dv..v
+    00d0 - 62 55 b3 de 7a 79 9d f1-f2 f3 53 46 4f 09 07 86   bU..zy....SFO...
+    00e0 - 0e f7 2b f4 3e                                    ..+.>
+
+    Start Time: 1796320030
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---

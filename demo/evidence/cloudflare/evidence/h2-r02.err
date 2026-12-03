@@ -1,0 +1,8 @@
+Connecting to 104.16.124.96
+depth=2 C=US, O=Google Trust Services LLC, CN=GTS Root R4
+verify return:1
+depth=1 C=US, O=Google Trust Services, CN=WE1
+verify return:1
+depth=0 CN=www.cloudflare.com
+verify return:1
+DONE
