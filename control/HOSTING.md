@@ -1,6 +1,7 @@
 # Hosting plan for the calibration server
 
-Status: **approved by the owner on 2026-12-03; setup waits for the DNS record.** Facts below the
+Status: **approved by the owner on 2026-12-03; server created and hardened the same day. The DNS
+record is not visible yet, so nothing that depends on the name has been set up.** Facts below the
 decision were checked on 2026-12-03.
 
 ## Plain Language Summary
@@ -20,10 +21,45 @@ address book, naming `pq.quantum-clarity.com`.
 | Region | Fremont, California |
 | Plan | Nanode 1 GB |
 | Cost | 5 US dollars a month, billed hourly and capped at 5 |
-| Operating system image | Ubuntu 26.04 LTS |
+| Operating system image | Ubuntu 26.04 LTS (26.04.1 as delivered) |
+| Server label | `pq-control` |
 | SSH (Secure Shell) key | `~/.ssh/pq_control` on the operator's machine |
-| Public IPv4 address | not yet recorded |
+| Public IPv4 (Internet Protocol version 4) address | `192.155.85.186` |
+| SSH host key (ED25519, a signature scheme) | `SHA256:H/A4WAPMEi1oGkpFqXUL7DYmPFwvwuovCzJfWdHK8iI` |
 | DNS record | `A` record `pq`, no proxy; no `AAAA` record, on purpose |
+
+The server also has a public IPv6 (Internet Protocol version 6) address. It has no DNS record and
+is not written down here. The firewall rules are the same for both address families.
+
+### Server identity
+
+The owner read the host key fingerprint in Linode's browser console, a path separate from the
+network connection being checked. The first connection from this project saw the same fingerprint.
+If it ever differs, stop; do not accept the new key.
+
+**The first login banner showed another machine's details** (address `50.116.57.194`, a 7.6 GB
+(gigabyte) disk, a date of 12 November). This was not interception. The owner's explanation is
+cached system information built into Linode's Ubuntu image: the host key matched the console, and
+later logins show the correct values.
+
+### Hardening
+
+`control/harden.sh` does all of it, so the server can be rebuilt:
+
+- A separate administrator account, `pqadmin`, with the same key. It has no password, so `sudo`
+  does not ask for one: whoever holds the SSH key controls the server.
+- SSH by key only. Root login and password login are off.
+- Firewall: incoming connections only on ports 22, 80 and 443, for IPv4 and IPv6 alike. ICMP
+  (Internet Control Message Protocol) and DHCP (Dynamic Host Configuration Protocol) address
+  replies, which networking needs, are also let in.
+- Security updates install by themselves, and the server restarts at 11:00 UTC (Coordinated Universal
+  Time) when an update needs it. **Do not schedule a run around that time.**
+
+Checked after a restart on 2026-12-03: these settings persisted, and the only service reachable
+from outside the server was SSH. The IPv6 firewall was checked by reading its rules, not by
+connecting over IPv6.
+
+Linode's browser console still works if SSH access is ever lost.
 
 No paid add-on is to be enabled: no backups, extra addresses, load balancer, managed DNS or block
 storage. The server must be rebuildable from `control/` alone. If anything seems to need a paid
@@ -92,33 +128,27 @@ open the domain, DNS, DNS Settings, Custom Records, Add record, type `A`.
   cause a mixed result. The consequence is that IPv6 is not tested.
 - Do not change the existing records for the website or for mail.
 
-## What to do next
+## Rebuilding the server
 
-1. Choose an option.
-2. In WSL (Windows Subsystem for Linux), make an SSH (Secure Shell) key used only for this
-   server. It has no passphrase, so that setup can run unattended; delete it when the server is
-   deleted.
-
-```bash
-ssh-keygen -t ed25519 -f ~/.ssh/pq_control -C pq-control -N ""
-```
-
-3. Show the public half, and paste it into the provider's SSH key field when creating the
-   server. Never paste the file without `.pub` anywhere.
+Create the server as in the decision table, with the public half of the key in the provider's
+SSH key field. Check the host key fingerprint in the provider's console (a new server has a new
+one; record it here). Then, from the repository, with `ADDRESS` set to the new address:
 
 ```bash
-cat ~/.ssh/pq_control.pub
+scp -i ~/.ssh/pq_control control/harden.sh root@$ADDRESS:
 ```
 
-4. Create the server: Ubuntu 26.04 LTS x64, the 1 GB plan, any United States region, no extras.
-5. Create the `A` record above.
-6. Tell me the server's IPv4 address and that the key is `~/.ssh/pq_control`.
+```bash
+ssh -i ~/.ssh/pq_control root@$ADDRESS ./harden.sh prepare
+```
 
-Setup will then disable root login, so the first connection (as the provider's initial `root`
-user) is used to create a separate administrator account before root is shut off.
+Copy the script to the new account and close root from there. This also shows that the new login
+works before the old one is closed.
 
-## Rule changes needed on approval
+```bash
+scp -i ~/.ssh/pq_control control/harden.sh pqadmin@$ADDRESS:
+```
 
-`AGENTS.md` currently forbids paid services and limits public probing to the first demo. Once you
-approve, I will record there that this one server is allowed, and that it may receive the setup
-checks and the single pre-registered run.
+```bash
+ssh -i ~/.ssh/pq_control pqadmin@$ADDRESS 'sudo ./harden.sh lockdown && sudo ./harden.sh status'
+```
