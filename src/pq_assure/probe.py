@@ -2,6 +2,7 @@
 
 import os
 import platform
+import re
 import subprocess
 from importlib.metadata import version
 from pathlib import Path
@@ -35,6 +36,43 @@ OFFERS = {
 }
 
 
+class UnsupportedClient(GateError):
+    """The one refusal that carries a message (SPEC.md Amendment 2)."""
+
+    def __init__(self, detail: str) -> None:
+        super().__init__("OPENSSL_UNSUPPORTED")
+        self.detail = detail
+
+
+def _ask(openssl: str, *words: str) -> str:
+    """Ask the client about itself. No network."""
+    done = subprocess.run(
+        [openssl, *words],
+        env=CLIENT_ENV,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        timeout=10,
+        check=False,
+    )
+    return done.stdout.decode("ascii") if done.returncode == 0 else ""
+
+
+def openssl_problem(openssl: str) -> str | None:
+    """None if the client can make the offers; otherwise the message to show."""
+    try:
+        found = _ask(openssl, "version").splitlines()[0]
+        number = re.match(r"OpenSSL (\d+)\.(\d+)\.", found)
+        if number and (int(number[1]), int(number[2])) >= (3, 5):
+            listed = set(_ask(openssl, "list", "-tls-groups").strip().split(":"))
+            missing = [g for g in _PQ_NAMES.replace("*", "").split(":") if g not in listed]
+            if not missing:
+                return None
+            found = f"{found} without {', '.join(missing)}"
+    except (OSError, subprocess.SubprocessError, UnicodeError, IndexError):
+        found = "no runnable client"
+    return f"requires OpenSSL ≥ 3.5 with ML-KEM groups at {openssl}; found {found}"
+
+
 def _tools(openssl: str) -> dict[str, str]:
     path = Path(openssl)
     require(path.is_absolute() and path.is_file() and os.access(path, os.X_OK),
@@ -52,6 +90,9 @@ def _tools(openssl: str) -> dict[str, str]:
         binary = records.sha256(path.read_bytes())
     except (OSError, subprocess.SubprocessError, UnicodeError, IndexError) as exc:
         raise GateError("OPENSSL_UNAVAILABLE") from exc
+    problem = openssl_problem(openssl)
+    if problem:
+        raise UnsupportedClient(problem)
     try:
         lock = records.sha256(LOCKFILE.read_bytes())
     except OSError as exc:

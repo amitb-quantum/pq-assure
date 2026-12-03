@@ -80,7 +80,8 @@ exercise refusals; those are tested only against local servers.
 ## Quick start
 
 Needs Linux, Conda, and an OpenSSL 3.5 or newer with ML-KEM groups at `/usr/bin/openssl`
-(developed and tested on Ubuntu 26.04 under Windows Subsystem for Linux).
+(developed and tested on Ubuntu 26.04 under Windows Subsystem for Linux). `probe` and the tests
+check this first and stop with one message if it is not met.
 
 ```bash
 conda env create -f environment/environment.yml

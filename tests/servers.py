@@ -155,8 +155,14 @@ FAKE = """#!{python}
 import json, os, signal, sys, time
 here = os.path.dirname(os.path.abspath(__file__))
 mode = open(os.path.join(here, "mode")).read()
+def reply(name, default):
+    path = os.path.join(here, name)
+    return open(path).read() if os.path.exists(path) else default
 if sys.argv[1] == "version":
-    print("OpenSSL 9.9.9 fake")
+    print(reply("version", "OpenSSL 9.9.9 fake"))
+    sys.exit(0)
+if sys.argv[1] == "list":
+    print(reply("groups", "{groups}"))
     sys.exit(0)
 entry = {{"argv": sys.argv[1:], "env": dict(os.environ), "stdin": sys.stdin.read()}}
 with open(os.path.join(here, "log"), "a") as log:
@@ -174,11 +180,25 @@ sys.exit(1)
 """
 
 
-def fake_openssl(directory: Path, mode: str = "no-mlkem") -> Path:
+LISTED_GROUPS = (
+    "secp256r1:x25519:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:"
+    "SecP384r1MLKEM1024"
+)
+
+
+def fake_openssl(
+    directory: Path,
+    mode: str = "no-mlkem",
+    version: str | None = None,
+    groups: str | None = None,
+) -> Path:
     """A stand-in client that logs how it was called and never connects."""
     directory.mkdir(parents=True, exist_ok=True)
     script = directory / "openssl"
-    script.write_text(FAKE.format(python=sys.executable))
+    script.write_text(FAKE.format(python=sys.executable, groups=LISTED_GROUPS))
     script.chmod(0o755)
     (directory / "mode").write_text(mode)
+    for name, text in (("version", version), ("groups", groups)):
+        if text is not None:
+            (directory / name).write_text(text)
     return script

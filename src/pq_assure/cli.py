@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import assess, records
 from ._vendor.proofgate.errors import GateError
-from .probe import DEFAULT_OPENSSL, run_probe
+from .probe import DEFAULT_OPENSSL, UnsupportedClient, run_probe
 from .rules import ABSTAIN, ACCEPT, FLAG, REJECT
 from .verify import verify
 
@@ -58,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
             receipt = verify(args.receipt, args.evidence, args.public_key, args.expect_claim_sha256)
             print("\n".join(assess.summary_lines(receipt)))
     except GateError as exc:
-        print(f"pq-assure: error: {exc.code}", file=sys.stderr)
+        detail = f": {exc.detail}" if isinstance(exc, UnsupportedClient) else ""
+        print(f"pq-assure: error: {exc.code}{detail}", file=sys.stderr)
         return 1
     return 0

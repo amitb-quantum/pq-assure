@@ -83,7 +83,7 @@ def test_only_needed_handshakes_and_always_the_control(
     assert [h["kind"] for h in run.receipt["handshakes"]] == [k for k in kinds for _ in range(3)]
 
 
-def test_client_without_ml_kem_abstains(keys: Keys, tmp_path: Path) -> None:
+def test_client_that_cannot_send_the_offer_abstains(keys: Keys, tmp_path: Path) -> None:
     openssl = fake_openssl(tmp_path / "bin")
     run = probe(tmp_path, keys, claim_dict(8443, [P1, P2, P3]), "--openssl", openssl)
     assert run.code == 12

@@ -381,6 +381,7 @@ cut to 1 MiB before it is hashed.
 | `HASH_MISMATCH` | `claim_sha256` or `freeze_sha256` does not recompute |
 | `OUTPUT_EXISTS`, `OUTPUT_NOT_EMPTY` | refusing to overwrite |
 | `OPENSSL_UNAVAILABLE`, `LOCKFILE_UNAVAILABLE` | required tool fact cannot be recorded |
+| `OPENSSL_UNSUPPORTED` | the client is too old or lacks ML-KEM groups (Amendment 2) |
 | `SECONDARY_INVALID` | a secondary evidence file is not acceptable |
 | `EVIDENCE_SET` | files missing, extra, linked or oddly named |
 | `EVIDENCE_HASH` | size or hash differs |
@@ -389,6 +390,23 @@ cut to 1 MiB before it is hashed.
 | `RECOMPUTE_MISMATCH` | a recomputed value differs from the receipt |
 | `TIME_ORDER` | times are out of order |
 | `CLAIM_UNEXPECTED` | the claim is not the one given by `--expect-claim-sha256` |
+
+### Amendment 2 (pq-assure 0.1.1, after the v0.1 review)
+
+This changes no verdict rule, schema or receipt format. The rule set stays `pq-assure-rules/1`.
+
+**Client precondition.** The client must be OpenSSL 3.5 or newer and must list all six groups of
+`PQ_NAMES` in `openssl list -tls-groups`. `probe` checks this with the other refusals of section
+10, before any network activity, and the test suite checks `/usr/bin/openssl` once when a session
+starts. A client that fails gives code `OPENSSL_UNSUPPORTED`, and the code is followed by one
+message:
+
+```
+pq-assure: error: OPENSSL_UNSUPPORTED: requires OpenSSL ≥ 3.5 with ML-KEM groups at <path>; found <what>
+```
+
+`<what>` is the version line, followed by the missing group names if the version is new enough.
+A client that cannot be run at all is still `OPENSSL_UNAVAILABLE`.
 
 ## 15. Threat model and limitations
 

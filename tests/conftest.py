@@ -9,11 +9,14 @@ from oracle import OPENSSL, P1, P4, read_record
 from servers import HYBRID, make_cert, s_server
 
 from pq_assure.cli import main
+from pq_assure.probe import openssl_problem
 
 
-@pytest.fixture(scope="session", autouse=True)
-def require_openssl() -> None:
-    assert Path(OPENSSL).exists(), "system OpenSSL missing: fail, do not skip"
+def pytest_sessionstart(session: object) -> None:
+    """One message instead of a hundred failures: stop, do not skip."""
+    problem = openssl_problem(OPENSSL)
+    if problem:
+        pytest.exit(problem, returncode=3)
 
 
 def cli(*args: object) -> int:
