@@ -19,6 +19,7 @@ If no suitable binary exists, stop and report; never substitute or simulate.
 ## Rules
 
 - SPEC.md is the contract. Write tests from the spec before implementation.
+- After any change to verdict logic or checks, run tools/mutate.py; every planted fault must be caught.
 - src/pq_assure/_vendor/proofgate/ is copied verbatim from proofgate-pq. Do not edit it.
 - Quality gates before any milestone tag: pytest, ruff check, ruff format --check, mypy.
 - Never mark a step done with a failing or unexplained skipped test.

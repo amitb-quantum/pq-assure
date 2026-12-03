@@ -209,3 +209,13 @@ def test_freeze_refuses_bad_input(
     assert cli("freeze", source, "--keys", keys.directory, "--out", out) == 1
     assert re.search(rf"pq-assure: error: {code}\b", capsys.readouterr().err)
     assert not out.exists()
+
+
+def test_freeze_refuses_a_claim_from_the_future(
+    keys: Keys, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source, out = tmp_path / "c.json", tmp_path / "f.json"
+    source.write_text(json.dumps(edit("created_at", "2999-01-01T00:00:00Z")))
+    assert cli("freeze", source, "--keys", keys.directory, "--out", out) == 1
+    assert "TIME_ORDER" in capsys.readouterr().err
+    assert not out.exists()

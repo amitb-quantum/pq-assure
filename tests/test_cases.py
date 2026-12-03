@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import Keys, Run, claim_dict, probe, verify
+from conftest import Keys, Run, claim_dict, cli, freeze, probe, verify
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from oracle import P1, P2, P3, P4, canon, sha256
@@ -164,6 +164,15 @@ def test_p4_lists_different_chains(certs: Certs, keys: Keys, tmp_path: Path) -> 
     assert run.verdicts()[P1] == A
 
 
+def test_p4_survives_a_server_that_compresses_certificates(
+    certs: Certs, keys: Keys, tmp_path: Path
+) -> None:
+    with s_server([*HYBRID, "-cert_comp"], certs["ec"]) as port:
+        run = probe(tmp_path, keys, claim_dict(port, [P1, P4]))
+    (chain,) = run.receipt["certificate_observation"]["chains"]
+    assert chain["certificates"] == [certificate_facts(certs["ec"][0])]
+
+
 def test_p4_absent_when_not_claimed(certs: Certs, keys: Keys, tmp_path: Path) -> None:
     with s_server(HYBRID, certs["ec"]) as port:
         run = probe(tmp_path, keys, claim_dict(port, [P1]))
@@ -174,8 +183,12 @@ def test_printed_output(
     certs: Certs, keys: Keys, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     with s_server(HYBRID, certs["ec"]) as port:
-        run = probe(tmp_path, keys, claim_dict(port, [P1, P4]))
+        frozen = freeze(tmp_path, keys, claim_dict(port, [P1, P4]))
+        capsys.readouterr()
+        out = tmp_path / "run"
+        code = cli("probe", frozen, "--out", out, "--keys", keys.directory)
     probe_output = capsys.readouterr().out.splitlines()
+    run = Run(code, out)
     expected = [
         f"claim_sha256: {run.receipt['claim_sha256']}",
         f"{P1}: ACCEPT",

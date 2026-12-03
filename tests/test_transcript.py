@@ -268,3 +268,18 @@ def test_agrees_with_openssl_summary(
         name = named[1] if named else (temp[1] if temp else None)
         assert name is not None, done.stdout
         assert result.group == NAMES[name]
+
+
+def test_alert_followed_by_a_handshake_message_is_not_a_refusal(good: list[list[str]]) -> None:
+    after_hello = find(good, ">>>", "ClientHello") + 1
+    items = good[:after_hello] + [alert("<<<", 2, 40)] + good[after_hello:]
+    assert outcome_of(items) == INCOMPLETE
+
+
+@pytest.mark.parametrize("what", ["RecordHeader", "ChangeCipherSpec"])
+def test_every_block_must_have_its_stated_length(good: list[list[str]], what: str) -> None:
+    """A dump cut short inside any block is not readable evidence."""
+    at = next(i for i, block in enumerate(good) if what in block[0])
+    items = list(good)
+    items[at] = [good[at][0], good[at][1] + " 00"]
+    assert outcome_of(items) == MALFORMED

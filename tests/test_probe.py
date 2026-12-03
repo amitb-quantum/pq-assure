@@ -120,6 +120,34 @@ def test_interrupted_run_leaves_no_receipt(keys: Keys, tmp_path: Path) -> None:
     assert not (tmp_path / "run" / "receipt.json").exists()
 
 
+def test_oversized_output_is_cut_before_hashing(keys: Keys, tmp_path: Path) -> None:
+    openssl = fake_openssl(tmp_path / "bin", "huge")
+    run = probe(tmp_path, keys, claim_dict(8443, [P1]), "--openssl", openssl)
+    entry = run.receipt["handshakes"][0]["files"][1]
+    assert entry["name"] == "h1-r01.out"
+    assert entry["bytes"] == (run.evidence / "h1-r01.out").stat().st_size == 1_048_576
+    assert verify(run, keys) == 0
+
+
+@pytest.mark.tamper
+def test_private_key_must_match_before_any_probe(
+    keys: Keys, other_keys: Keys, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    frozen = freeze(tmp_path, keys, claim_dict(8443, [P1]))
+    mixed = tmp_path / "mixed"
+    mixed.mkdir()
+    (mixed / "public.json").write_bytes(keys.public_file.read_bytes())
+    (mixed / "private.json").write_bytes((other_keys.directory / "private.json").read_bytes())
+    openssl = fake_openssl(tmp_path / "bin")
+    code = cli(
+        "probe", frozen, "--out", tmp_path / "run", "--keys", mixed, "--openssl", openssl
+    )  # fmt: skip
+    assert code == 1
+    assert "SIGNATURE_INVALID" in capsys.readouterr().err
+    assert calls(openssl) == []
+    assert not (tmp_path / "run").exists()
+
+
 def test_probe_itself_resolves_and_connects_to_nothing(
     keys: Keys, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

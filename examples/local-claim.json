@@ -1,0 +1,15 @@
+{
+  "schema": "pq-assure/claim/v1",
+  "claim_id": "local-hybrid-demo",
+  "author": "Example Author",
+  "created_at": "2026-12-03T00:00:00Z",
+  "ruleset": "pq-assure-rules/1",
+  "target": { "host": "127.0.0.1", "port": 8443, "sni": "localhost" },
+  "probe": { "repetitions": 5, "timeout_seconds": 10 },
+  "predicates": [
+    "P1_PQ_HYBRID_NEGOTIATED",
+    "P2_CLASSICAL_ONLY_REFUSED",
+    "P3_TLS13_ONLY",
+    "P4_CERT_SIGNATURE_RECORDED"
+  ]
+}

@@ -164,6 +164,9 @@ with open(os.path.join(here, "log"), "a") as log:
 count = len(open(os.path.join(here, "log")).read().splitlines())
 if mode == "kill-parent-on-third" and count == 3:
     os.kill(os.getppid(), signal.SIGKILL)
+if mode == "huge":
+    sys.stdout.write("x" * (2 * 1024 * 1024))
+    sys.exit(0)
 if mode == "hang":
     time.sleep(30)
 sys.stderr.write("Call to SSL_CONF_cmd(-groups) failed\\n")

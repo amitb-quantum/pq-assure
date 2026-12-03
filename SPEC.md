@@ -1,6 +1,6 @@
 # pq-assure v0.1 specification
 
-Status: **DRAFT for review. No implementation exists yet.**
+Status: **approved 2026-12-03, with Amendment 1** (section 14). Implemented in version 0.1.
 Rule set identifier: `pq-assure-rules/1`. Date: 2026-12-03.
 
 ## 1. Plain Language Summary
@@ -164,7 +164,7 @@ Offers:
 
 | Kind | Offer arguments |
 |------|-----------------|
-| `h1` | `-min_protocol TLSv1.2 -max_protocol TLSv1.3 -groups PQ_NAMES:*CLASSICAL` |
+| `h1` | `-min_protocol TLSv1.2 -max_protocol TLSv1.3 -groups PQ_NAMES:*CLASSICAL -no_rx_cert_comp` |
 | `h2` | `-min_protocol TLSv1 -max_protocol TLSv1.3 -groups CLASSICAL -cipher ALL:@SECLEVEL=0` |
 | `h3` | `-min_protocol TLSv1 -max_protocol TLSv1.2 -groups CLASSICAL -cipher ALL:@SECLEVEL=0` |
 
@@ -351,6 +351,14 @@ This fixes details that tests need. It changes no verdict rule.
 whose random value is a constant fixed by the TLS 1.3 standard. That constant is not counted.
 Without this, honest receipts from such servers would be rejected.
 
+**Change to the `h1` command (section 7).** `h1` adds `-no_rx_cert_comp`. By default the client
+offers TLS 1.3 certificate compression, and a server that uses it would leave P4 with nothing it
+can read.
+
+**Added rules.** `freeze` refuses a claim whose `created_at` is later than the current time
+(`TIME_ORDER`), because its receipt could never verify. A dump or text file longer than 1 MiB is
+cut to 1 MiB before it is hashed.
+
 **Key files.** `private.json` and `public.json` each hold the canonical object
 `{"ed25519": <base64>, "ml-dsa-65": <base64>}`.
 
@@ -363,7 +371,7 @@ Without this, honest receipts from such servers would be rejected.
 | Code | Meaning |
 |------|---------|
 | `FILE_UNREADABLE` | an input file is missing or cannot be read |
-| `MALFORMED_JSON`, `DUPLICATE_JSON_KEY`, `CANONICAL_NUMBER`, `DOCUMENT_TOO_LARGE` | from PGJ-1 decoding of an input |
+| `MALFORMED_JSON`, `DUPLICATE_JSON_KEY`, `DOCUMENT_TOO_LARGE`, `CANONICAL_NUMBER`, `CANONICAL_STRING`, `CANONICAL_INTEGER`, `CANONICAL_DEPTH` | from PGJ-1 decoding of an input |
 | `RECEIPT_ENCODING` | a record is not in canonical record form |
 | `SCHEMA_INVALID` | a claim, freeze record or receipt does not match its schema |
 | `KEY_INVALID` | a key file cannot be used |

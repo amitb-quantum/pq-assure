@@ -1,5 +1,6 @@
 """SPEC.md section 13: offline recompute, and every way of altering a receipt."""
 
+import base64
 import json
 import os
 import re
@@ -116,7 +117,7 @@ def test_evidence_set(
 ) -> None:
     target = copy_run.evidence / "h1-r01.msg"
     if what == "extra":
-        (copy_run.evidence / "h1-r04.msg").write_bytes(b"")
+        (copy_run.evidence / "h1-r09.msg").write_bytes(b"")
     elif what == "missing":
         target.unlink()
     elif what == "symlink":
@@ -146,7 +147,7 @@ def set_path(*path: str | int) -> Callable[[object], Callable[[Receipt], None]]:
 FORGERIES = {
     "overall": set_path("overall")("REJECT"),
     "verdict": set_path("predicates", 0, "verdict")("FLAG"),
-    "supports": set_path("predicates", 0, "supports")(2),
+    "supports": set_path("predicates", 0, "supports")(3),
     "contradicts": set_path("predicates", 0, "contradicts")(1),
     "inconclusive": set_path("predicates", 0, "inconclusive")(1),
     "repetitions": set_path("predicates", 0, "repetitions", 2)("contradicts"),
@@ -407,3 +408,23 @@ def test_expected_claim(copy_run: Run, keys: Keys, capsys: Capture) -> None:
 @pytest.mark.functional
 def test_public_key_is_required(copy_run: Run) -> None:
     assert cli("verify", copy_run.receipt_file, "--evidence", copy_run.evidence) == 2
+
+
+@pytest.mark.tamper
+def test_signature_check_ignores_the_suite_a_record_names(keys: Keys) -> None:
+    """Behind the schema check: a single-algorithm record must not pass on its own say-so."""
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    from oracle import fingerprint, signed_message
+
+    from pq_assure._vendor.proofgate.errors import GateError
+    from pq_assure.records import check_seal
+
+    private = ed25519.Ed25519PrivateKey.from_private_bytes(
+        base64.b64decode(keys.private["ed25519"])
+    )
+    public = {"ed25519": keys.public["ed25519"]}
+    record: Receipt = {"suite": "ed25519-v1", "signer": fingerprint(public), "note": "x"}
+    signature = private.sign(signed_message(record, "receipt"))
+    record["signatures"] = {"ed25519": base64.b64encode(signature).decode()}
+    with pytest.raises(GateError, match="SIGNATURE_INVALID"):
+        check_seal("receipt", record, public)

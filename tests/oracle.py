@@ -26,7 +26,7 @@ CLASSICAL = (
 )
 OFFERS = {
     "h1": ["-min_protocol", "TLSv1.2", "-max_protocol", "TLSv1.3"]
-    + ["-groups", f"{PQ_NAMES}:*{CLASSICAL}"],
+    + ["-groups", f"{PQ_NAMES}:*{CLASSICAL}", "-no_rx_cert_comp"],
     "h2": ["-min_protocol", "TLSv1", "-max_protocol", "TLSv1.3"]
     + ["-groups", CLASSICAL, "-cipher", "ALL:@SECLEVEL=0"],
     "h3": ["-min_protocol", "TLSv1", "-max_protocol", "TLSv1.2"]

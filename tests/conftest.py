@@ -138,7 +138,9 @@ def hybrid_run(
 ) -> Run:
     """One good run (P1 ACCEPT, with certificate observation). Tests copy it before editing."""
     with s_server(HYBRID, certs["ec"]) as port:
-        run = probe(tmp_path_factory.mktemp("hybrid"), keys, claim_dict(port, [P1, P4]))
+        run = probe(
+            tmp_path_factory.mktemp("hybrid"), keys, claim_dict(port, [P1, P4], repetitions=4)
+        )
     assert run.code == 0
     return run
 
