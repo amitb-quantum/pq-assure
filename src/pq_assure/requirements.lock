@@ -1,0 +1,9 @@
+# Runtime packages. Its SHA-256 is recorded in every receipt.
+annotated-types==0.8.0
+cffi==2.1.1
+cryptography==49.0.0
+pycparser==3.12
+pydantic==2.12.5
+pydantic_core==2.41.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0

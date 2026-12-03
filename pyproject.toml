@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-assure"
+version = "0.1.0"
+description = "Adjudicate frozen post-quantum migration claims about TLS endpoints, with signed receipts"
+requires-python = ">=3.12"
+dependencies = ["cryptography==49.0.0", "pydantic==2.12.5"]
+license = "MIT"
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.16.6", "mypy==2.3.1", "jsonschema==4.26.0"]
+
+[project.scripts]
+pq-assure = "pq_assure.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pq_assure = ["requirements.lock", "py.typed"]
+"pq_assure._vendor.proofgate" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+    "functional: behaviour required by the specification",
+    "tamper: altered or forged records must be rejected",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["src/pq_assure/_vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["UP047"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+files = ["src/pq_assure"]
+
+[[tool.mypy.overrides]]
+module = ["jsonschema.*", "referencing.*"]
+ignore_missing_imports = true

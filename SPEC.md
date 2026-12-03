@@ -343,6 +343,45 @@ Exit codes. `probe`: 0 ACCEPT, 10 REJECT, 11 FLAG, 12 ABSTAIN, 1 refused or fail
 usage. `verify`: 0 verified (whatever the verdict, which is printed), 1 verification failed, 2
 wrong usage.
 
+### Amendment 1 (added with the tests, after spec approval)
+
+This fixes details that tests need. It changes no verdict rule.
+
+**Correction to section 13, rule 6.** A HelloRetryRequest is sent in the form of a ServerHello
+whose random value is a constant fixed by the TLS 1.3 standard. That constant is not counted.
+Without this, honest receipts from such servers would be rejected.
+
+**Key files.** `private.json` and `public.json` each hold the canonical object
+`{"ed25519": <base64>, "ml-dsa-65": <base64>}`.
+
+**Output.** A successful `probe` or `verify` prints to standard output `claim_sha256: <hex>`, one
+`<predicate id>: <verdict or observation status>` line per claimed predicate, and
+`overall: <verdict>`. A failure prints `pq-assure: error: <CODE>` to standard error.
+
+**Error codes.** The first failing check, in the order of sections 10 and 13, gives the code.
+
+| Code | Meaning |
+|------|---------|
+| `FILE_UNREADABLE` | an input file is missing or cannot be read |
+| `MALFORMED_JSON`, `DUPLICATE_JSON_KEY`, `CANONICAL_NUMBER`, `DOCUMENT_TOO_LARGE` | from PGJ-1 decoding of an input |
+| `RECEIPT_ENCODING` | a record is not in canonical record form |
+| `SCHEMA_INVALID` | a claim, freeze record or receipt does not match its schema |
+| `KEY_INVALID` | a key file cannot be used |
+| `FREEZE_REQUIRED` | `probe` was given something that is not a freeze record |
+| `SIGNER_MISMATCH` | `signer` is not the fingerprint of the supplied key |
+| `SIGNATURE_INVALID` | a signature does not verify |
+| `HASH_MISMATCH` | `claim_sha256` or `freeze_sha256` does not recompute |
+| `OUTPUT_EXISTS`, `OUTPUT_NOT_EMPTY` | refusing to overwrite |
+| `OPENSSL_UNAVAILABLE`, `LOCKFILE_UNAVAILABLE` | required tool fact cannot be recorded |
+| `SECONDARY_INVALID` | a secondary evidence file is not acceptable |
+| `EVIDENCE_SET` | files missing, extra, linked or oddly named |
+| `EVIDENCE_HASH` | size or hash differs |
+| `HANDSHAKE_SET` | handshakes are not exactly those the claim requires |
+| `TRANSCRIPT_REPLAY` | a random value appears twice |
+| `RECOMPUTE_MISMATCH` | a recomputed value differs from the receipt |
+| `TIME_ORDER` | times are out of order |
+| `CLAIM_UNEXPECTED` | the claim is not the one given by `--expect-claim-sha256` |
+
 ## 15. Threat model and limitations
 
 What a verified receipt shows: the holder of the signing key states that, for this frozen claim,
