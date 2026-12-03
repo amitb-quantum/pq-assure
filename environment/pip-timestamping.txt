@@ -1,0 +1,11 @@
+# Timestamping client used for demo/control/ (version 0.1.1). Not needed to run pq-assure.
+# pip install opentimestamps-client==0.8.0
+gitdb==4.0.12
+GitPython==3.2.1
+opentimestamps==0.5.0
+opentimestamps-client==0.8.0
+platformdirs==4.14.9
+pycryptodomex==3.24.2
+PySocks==1.7.1
+python-bitcoinlib==0.12.2
+smmap==5.0.3

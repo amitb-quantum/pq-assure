@@ -1,8 +1,8 @@
 # Hosting plan for the calibration server
 
-Status: **approved by the owner on 2026-12-03; server created and hardened the same day. The DNS
-record is not visible yet, so nothing that depends on the name has been set up.** Facts below the
-decision were checked on 2026-12-03.
+Status: **approved by the owner on 2026-12-03; server created, hardened and set up the same day.** The
+DNS record resolved from all four name servers at 13:41 Pacific time. Facts below the decision
+were checked on 2026-12-03, before the server existed.
 
 ## Plain Language Summary
 

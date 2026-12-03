@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pq-assure calibration server</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.55 system-ui, sans-serif; max-width: 38rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+  dd { margin: 0 0 .6rem; font-family: ui-monospace, monospace; font-size: 1.15rem; }
+</style>
+</head>
+<body>
+<h1>pq-assure calibration server</h1>
+
+<h2>Plain Language Summary</h2>
+<p>This server only accepts post-quantum hybrid key exchange. If you can read this, your browser
+just used one.</p>
+
+<h2>Your connection</h2>
+<dl>
+  <dt>Key-exchange group</dt>
+  <dd id="group"><!--# echo var="ssl_curve" default="unknown" --></dd>
+  <dt>TLS (Transport Layer Security) version</dt>
+  <dd id="version"><!--# echo var="ssl_protocol" default="unknown" --></dd>
+</dl>
+<p>A hybrid group joins a classical method with ML-KEM (Module-Lattice-Based Key-Encapsulation
+Mechanism), a post-quantum one. The aim is that the shared key stays secret unless both are
+broken.</p>
+
+<h2>What this is, and what it is not</h2>
+<ul>
+  <li>This is Quantum-Clarity's own calibration server for pq-assure, a tool that checks narrow,
+  written-down claims about post-quantum migration. It is a known-good sample for testing the
+  tool. It is <strong>not</strong> evidence about any other organization.</li>
+  <li><strong>Authentication is still classical.</strong> The certificate that identifies this
+  server uses ECDSA (Elliptic Curve Digital Signature Algorithm), which is not
+  post-quantum. That is expected: pq-assure records certificate signatures but does not pass
+  or fail them.</li>
+  <li>Older browsers and tools that cannot do post-quantum key exchange fail to connect here.
+  That is the intended behavior.</li>
+</ul>
+
+<h2>More</h2>
+<ul>
+  <li><a href="https://github.com/amitb-quantum/pq-assure">The pq-assure code and results</a></li>
+  <li><a href="https://github.com/amitb-quantum/pq-assure/blob/main/docs/LIMITATIONS.md">What its
+  verdicts do not show (LIMITATIONS.md)</a></li>
+</ul>
+
+<p><small>This page has no scripts, trackers or analytics, and the server keeps no log of page
+visits.</small></p>
+</body>
+</html>
