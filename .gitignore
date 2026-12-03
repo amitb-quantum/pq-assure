@@ -1,0 +1,21 @@
+__pycache__/
+*.egg-info/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Secrets: private keys are never committed
+keys/
+*-private.json
+*.pem
+*.key
+.env
+.env.*
+
+# Local evidence and receipts from non-demo runs (demo/evidence/ is tracked)
+runs/
+/evidence/
+/receipts/

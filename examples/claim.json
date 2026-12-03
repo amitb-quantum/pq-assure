@@ -1,0 +1,22 @@
+{
+  "schema": "pq-assure/claim/v1",
+  "claim_id": "example-api-pq-2026",
+  "author": "Example Author",
+  "created_at": "2026-12-03T00:00:00Z",
+  "ruleset": "pq-assure-rules/1",
+  "target": {
+    "host": "api.example.com",
+    "port": 443,
+    "sni": "api.example.com"
+  },
+  "probe": {
+    "repetitions": 5,
+    "timeout_seconds": 10
+  },
+  "predicates": [
+    "P1_PQ_HYBRID_NEGOTIATED",
+    "P2_CLASSICAL_ONLY_REFUSED",
+    "P3_TLS13_ONLY",
+    "P4_CERT_SIGNATURE_RECORDED"
+  ]
+}

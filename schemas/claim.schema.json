@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pq-assure:claim:v1",
+  "title": "MigrationClaim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claim_id",
+    "author",
+    "created_at",
+    "ruleset",
+    "target",
+    "probe",
+    "predicates"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pq-assure/claim/v1"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[\\x20-\\x7e]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "ruleset": {
+      "const": "pq-assure-rules/1"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "port",
+        "sni"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "sni": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "repetitions": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20,
+          "default": 5
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 10
+        }
+      }
+    },
+    "predicates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "P1_PQ_HYBRID_NEGOTIATED",
+          "P2_CLASSICAL_ONLY_REFUSED",
+          "P3_TLS13_ONLY",
+          "P4_CERT_SIGNATURE_RECORDED"
+        ]
+      },
+      "contains": {
+        "enum": [
+          "P1_PQ_HYBRID_NEGOTIATED",
+          "P2_CLASSICAL_ONLY_REFUSED",
+          "P3_TLS13_ONLY"
+        ]
+      }
+    }
+  }
+}

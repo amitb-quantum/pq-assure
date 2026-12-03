@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pq-assure:freeze:v1",
+  "title": "FreezeRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claim",
+    "claim_sha256",
+    "frozen_at",
+    "suite",
+    "signer",
+    "signatures"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pq-assure/freeze/v1"
+    },
+    "claim": {
+      "allOf": [
+        {
+          "$ref": "urn:pq-assure:claim:v1"
+        },
+        {
+          "properties": {
+            "probe": {
+              "required": [
+                "repetitions",
+                "timeout_seconds"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "claim_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "frozen_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "suite": {
+      "const": "ed25519-mldsa65-v1"
+    },
+    "signer": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ed25519",
+        "ml-dsa-65"
+      ],
+      "properties": {
+        "ed25519": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{86}==$"
+        },
+        "ml-dsa-65": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{4412}$"
+        }
+      }
+    }
+  }
+}
