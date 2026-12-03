@@ -1,0 +1,22 @@
+{
+  "schema": "pq-assure/claim/v1",
+  "claim_id": "demo-cloudflare",
+  "author": "Quantum-Clarity LLC",
+  "created_at": "2026-12-03T00:00:00Z",
+  "ruleset": "pq-assure-rules/1",
+  "target": {
+    "host": "www.cloudflare.com",
+    "port": 443,
+    "sni": "www.cloudflare.com"
+  },
+  "probe": {
+    "repetitions": 5,
+    "timeout_seconds": 10
+  },
+  "predicates": [
+    "P1_PQ_HYBRID_NEGOTIATED",
+    "P2_CLASSICAL_ONLY_REFUSED",
+    "P3_TLS13_ONLY",
+    "P4_CERT_SIGNATURE_RECORDED"
+  ]
+}
