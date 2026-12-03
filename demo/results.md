@@ -76,8 +76,8 @@ ABSTAIN. Those paths have been tested only against local servers.
 It also shows nothing about other regions, other host names of the same organisations, browsers,
 HTTP/3 (Hypertext Transfer Protocol version 3), or how these servers behave later.
 
-The order "predictions first" rests on a commit time from the operator's machine and a push to a
-private repository, which outsiders cannot inspect today.
+The order "predictions first" rests on a commit time from the operator's machine and a push made
+while the repository was still private, so outsiders could not watch it happen.
 
 ## Check it yourself
 

@@ -24,7 +24,7 @@ If no suitable binary exists, stop and report; never substitute or simulate.
 - Quality gates before any milestone tag: pytest, ruff check, ruff format --check, mypy.
 - Never mark a step done with a failing or unexplained skipped test.
 - Public endpoints: only the pre-registered demo run, after demo/predictions.md is committed.
-- Repository stays private unless AB says otherwise.
+- Repository is public (AB's decision, 2026-12-03). Commit nothing that cannot be published.
 - Private keys live in keys/ (gitignored) and are never committed.
 - No production, audit or validation claims. Verdicts only; no scores.
 - Expand every acronym on first use in every document.

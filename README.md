@@ -142,4 +142,4 @@ The second command plants faults in a copy of the code and confirms the tests no
 
 Three modules in `src/pq_assure/_vendor/proofgate/` are copied unchanged from proofgate-pq by the
 same author, with its MIT (Massachusetts Institute of Technology) licence beside them. No licence
-has been chosen for pq-assure itself; the repository is private.
+has been chosen for pq-assure itself.
