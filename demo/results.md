@@ -32,12 +32,16 @@ P1 is "picks post-quantum or hybrid", P2 is "refuses classical only", P3 is "ref
 | `github.com` | predicted | REJECT | REJECT | REJECT | OBSERVED | REJECT |
 | | actual | REJECT | REJECT | REJECT | OBSERVED | REJECT |
 
-**All nine predicted verdicts matched** (P1, P2 and P3 for each of the three targets). The one
-marked low confidence in advance (P1 for `github.com`) held.
+**Two counts, both with no misses.**
 
-The table's other six cells are not counted as separate predictions: each overall verdict follows
-from the verdicts beside it, and the P4 observations were near certain. None of them missed either.
-This way of counting was chosen after the run; the table and the predictions are unchanged.
+- **Nine predicted verdicts, all matched:** P1, P2 and P3 for each of the three targets. This is
+  the count to quote. The one marked low confidence in advance (P1 for `github.com`) held.
+- **Fifteen predicted values in the table, all matched:** the nine verdicts, plus three overall
+  verdicts and three P4 observations.
+
+The other six are not independent tests: each overall verdict follows from the verdicts beside
+it, and the P4 observations were near certain. Choosing to quote nine was decided after the run;
+the table and the predictions are unchanged.
 
 A clean sweep says more about how predictable these targets are than about the tool. Most verdicts
 were ones any informed person would have guessed.
