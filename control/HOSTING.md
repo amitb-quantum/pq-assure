@@ -1,7 +1,7 @@
 # Hosting plan for the calibration server
 
-Status: **waiting for the owner's decision.** Nothing has been bought, signed up for or changed.
-Facts below were checked on 2026-12-03.
+Status: **approved by the owner on 2026-12-03; setup waits for the DNS record.** Facts below the
+decision were checked on 2026-12-03.
 
 ## Plain Language Summary
 
@@ -11,6 +11,23 @@ the tool. It is not a finding about any customer or other organisation.
 
 It needs a rented server costing about 5 US dollars a month and one new line in the domain's
 address book, naming `pq.quantum-clarity.com`.
+
+## Decision
+
+| Item | Value |
+|------|-------|
+| Provider | Akamai (Linode) |
+| Region | Fremont, California |
+| Plan | Nanode 1 GB |
+| Cost | 5 US dollars a month, billed hourly and capped at 5 |
+| Operating system image | Ubuntu 26.04 LTS |
+| SSH (Secure Shell) key | `~/.ssh/pq_control` on the operator's machine |
+| Public IPv4 address | not yet recorded |
+| DNS record | `A` record `pq`, no proxy; no `AAAA` record, on purpose |
+
+No paid add-on is to be enabled: no backups, extra addresses, load balancer, managed DNS or block
+storage. The server must be rebuildable from `control/` alone. If anything seems to need a paid
+add-on, stop and ask the owner.
 
 ## Server options
 

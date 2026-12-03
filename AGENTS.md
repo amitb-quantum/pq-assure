@@ -6,7 +6,8 @@ Activate: source ~/miniforge3/etc/profile.d/conda.sh && conda activate pq-assure
 Python 3.12 matches proofgate-pq. System Python and Conda base Python are not project interpreters.
 
 No global packages. Do not modify base, proofgate-pq, ibm, tn or any other environment.
-No driver changes, no paid services, no GPU (graphics processing unit) work.
+No driver changes, no GPU (graphics processing unit) work. No paid services, with one exception
+approved on 2026-12-03: the calibration server in control/HOSTING.md, with no paid add-ons.
 
 ## OpenSSL
 
@@ -23,7 +24,9 @@ If no suitable binary exists, stop and report; never substitute or simulate.
 - src/pq_assure/_vendor/proofgate/ is copied verbatim from proofgate-pq. Do not edit it.
 - Quality gates before any milestone tag: pytest, ruff check, ruff format --check, mypy.
 - Never mark a step done with a failing or unexplained skipped test.
-- Public endpoints: only the pre-registered demo run, after demo/predictions.md is committed.
+- Public endpoints: only pre-registered runs, after the predictions are committed and pushed.
+  Exception: our own calibration server may also receive the setup checks of control/ (at most
+  3 handshakes per case), recorded in control/SETUP-CHECKS.md.
 - Repository is public (AB's decision, 2026-12-03). Commit nothing that cannot be published.
 - Private keys live in keys/ (gitignored) and are never committed.
 - No production, audit or validation claims. Verdicts only; no scores.
