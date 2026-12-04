@@ -213,8 +213,10 @@ python tools/mutate.py
 
 The second command plants faults in a copy of the code and confirms the tests notice them.
 
-## Reused code
+## Licence and reused code
+
+pq-assure is released under the MIT (Massachusetts Institute of Technology) licence; see
+[LICENSE](LICENSE). Copyright 2026 Quantum-Clarity LLC.
 
 Three modules in `src/pq_assure/_vendor/proofgate/` are copied unchanged from proofgate-pq by the
-same author, with its MIT (Massachusetts Institute of Technology) licence beside them. No licence
-has been chosen for pq-assure itself.
+same author, with its own MIT licence beside them.
