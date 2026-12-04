@@ -83,6 +83,16 @@ application data and are over. The files are left as they are because the signed
 their hashes. From version 0.1.1 the prober stores only a short summary of that text, with no
 keys (SPEC.md, Amendment 3).
 
+## Positive control
+
+The demo produced no overall ACCEPT, so we set up a known-good sample:
+[pq.quantum-clarity.com](https://pq.quantum-clarity.com), a server of our own that accepts only
+post-quantum hybrid key exchange. **It is our own calibration server, not a finding about anyone
+else.** After predictions dated by a Bitcoin timestamp, one run on 2026-12-04 UTC (Coordinated
+Universal Time) gave ACCEPT, as predicted: [predictions](demo/control/predictions.md),
+[results](demo/control/results.md). Its certificate is still classical. How the server is built
+is in [control/](control/README.md).
+
 ## Quick start
 
 Needs Linux, Conda, and an OpenSSL 3.5 or newer with ML-KEM groups at `/usr/bin/openssl`

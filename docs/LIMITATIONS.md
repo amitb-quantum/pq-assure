@@ -58,9 +58,13 @@ does it, or that the person who ran the tool was honest.
   There has been no independent code review or security audit.
 - The prober and the verifier share one parser. Tests compare it with OpenSSL's own summary on
   local servers, which shows agreement on those cases only.
-- Local test servers are all OpenSSL. Other server software may behave in ways not covered.
-- In the [public demo](../demo/results.md) all 45 handshakes completed. No refusal, timeout or
-  disagreement from a server outside this machine has been read by the tool.
+- Local test servers are all OpenSSL, and so is our own
+  [calibration server](../demo/control/results.md). Other server software may behave in ways not
+  covered.
+- In the [public demo](../demo/results.md) all 45 handshakes completed. The only refusals read
+  from a server outside this machine are the ten from our own
+  [calibration server](../demo/control/results.md). No refusal from anyone else's server, and no
+  timeout or disagreement from outside, has been read by the tool.
 - Tested on one machine: Ubuntu 26.04 under Windows Subsystem for Linux, with OpenSSL 3.5.5.
   There is no continuous integration.
 - No third-party secondary-evidence format is interpreted; the adapter is a stub.

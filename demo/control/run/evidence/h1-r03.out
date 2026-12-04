@@ -1,0 +1,7 @@
+CONNECTED(00000004)
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+SSL handshake has read 4880 bytes and written 1663 bytes
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
