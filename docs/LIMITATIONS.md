@@ -69,7 +69,7 @@ does it, or that the person who ran the tool was honest.
   There is no continuous integration.
 - No third-party secondary-evidence format is interpreted; the adapter is a stub.
 
-## Out of scope in version 0.1
+## Out of scope in version 0.1.1
 
 SSH (Secure Shell), QUIC and so HTTP/3 (Hypertext Transfer Protocol version 3), source code,
 data at rest, certificate migration, and inventory.
