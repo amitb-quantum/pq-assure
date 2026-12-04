@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 660" width="680" height="660" role="img" aria-labelledby="t d" font-family="-apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title id="t">How pq-assure works</title>
+  <desc id="d">Four steps. 1: freeze the claim by hashing and signing it. 2: probe the TLS endpoint three ways, five attempts each by default: post-quantum, hybrid and classical; classical only; TLS 1.2 and below. 3: apply the frozen rules to the evidence, giving ACCEPT, REJECT, FLAG or ABSTAIN. 4: a signed receipt that can be verified offline.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#6b7280" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="680" height="660" rx="12" fill="#ffffff"/>
+
+  <g fill="#f1f3f5" stroke="#64748b" stroke-width="2">
+    <rect x="132" y="14" width="416" height="96" rx="16"/>
+    <rect x="40" y="150" width="600" height="134" rx="16"/>
+    <rect x="132" y="324" width="416" height="82" rx="16"/>
+    <rect x="76" y="558" width="528" height="88" rx="16"/>
+  </g>
+
+  <g fill="#e2e5ea">
+    <rect x="54" y="204" width="188" height="66" rx="8"/>
+    <rect x="246" y="204" width="188" height="66" rx="8"/>
+    <rect x="438" y="204" width="188" height="66" rx="8"/>
+  </g>
+
+  <g fill="#0d0d0d">
+    <g font-size="22" font-weight="700">
+      <text x="340" y="54">1. Freeze the claim</text>
+      <text x="340" y="186">2. Probe TLS endpoint</text>
+      <text x="340" y="361">3. Deterministic adjudication</text>
+      <text x="340" y="596">4. Offline-verifiable receipt</text>
+    </g>
+    <g font-size="18">
+      <text x="340" y="88">Hash · Sign</text>
+      <text x="340" y="388">Apply frozen rules to evidence</text>
+      <text x="340" y="627">Ed25519 + ML-DSA-65 signatures</text>
+    </g>
+    <g font-size="16">
+      <text x="148" y="231">PQ, hybrid + classical</text><text x="148" y="255">5 attempts</text>
+      <text x="340" y="231">Classical only</text><text x="340" y="255">5 attempts</text>
+      <text x="532" y="231">TLS 1.2 and below</text><text x="532" y="255">5 attempts</text>
+    </g>
+  </g>
+
+  <g stroke="#6b7280" stroke-width="2" fill="none">
+    <path d="M340,110 V147" marker-end="url(#a)"/>
+    <path d="M340,284 V321" marker-end="url(#a)"/>
+    <path d="M340,406 V434 M100,434 H580 M100,434 V454 M260,434 V454 M420,434 V454 M580,434 V454"/>
+    <path d="M100,504 V524 M260,504 V524 M420,504 V524 M580,504 V524 M100,524 H580"/>
+    <path d="M340,524 V555" marker-end="url(#a)"/>
+  </g>
+
+  <g stroke-width="2">
+    <rect x="28" y="454" width="144" height="50" rx="9" fill="#e8f6ec" stroke="#16a34a"/>
+    <rect x="188" y="454" width="144" height="50" rx="9" fill="#fbeaea" stroke="#dc2626"/>
+    <rect x="348" y="454" width="144" height="50" rx="9" fill="#fcf2e6" stroke="#d97706"/>
+    <rect x="508" y="454" width="144" height="50" rx="9" fill="#f1f3f5" stroke="#64748b"/>
+  </g>
+  <g font-size="18" font-weight="700">
+    <text x="100" y="486" fill="#16a34a">ACCEPT</text>
+    <text x="260" y="486" fill="#dc2626">REJECT</text>
+    <text x="420" y="486" fill="#d97706">FLAG</text>
+    <text x="580" y="486" fill="#64748b">ABSTAIN</text>
+  </g>
+</svg>

@@ -36,20 +36,9 @@ combines it with an older, "classical" one. Receipts carry two signatures: Ed255
 (Edwards-curve signature, classical) and ML-DSA-65 (Module-Lattice Digital Signature Algorithm,
 post-quantum).
 
-```mermaid
-flowchart TD
-    A["1. Freeze the claim<br/>hash and sign it"] --> B
-    subgraph B["2. Probe the server (5 tries each by default)"]
-        direction LR
-        B1["Offer post-quantum,<br/>hybrid and classical"]
-        B2["Offer<br/>classical only"]
-        B3["Offer TLS 1.2<br/>and lower only"]
-    end
-    B --> C["3. Apply the frozen rules<br/>to the recorded messages"]
-    C --> D["ACCEPT, REJECT, FLAG or ABSTAIN"]
-    D --> E["4. Signed receipt<br/>Ed25519 + ML-DSA-65"]
-    E --> F["5. Anyone recomputes<br/>the verdict offline"]
-```
+<p align="center">
+  <img src="docs/pipeline.svg" width="560" alt="How pq-assure works. 1: freeze the claim by hashing and signing it. 2: probe the TLS endpoint three ways, five attempts each by default: post-quantum, hybrid and classical; classical only; TLS 1.2 and below. 3: apply the frozen rules to the evidence, giving ACCEPT, REJECT, FLAG or ABSTAIN. 4: a signed receipt that can be verified offline.">
+</p>
 
 To show others that a claim came before the test, publish it before you probe. The tool locks
 the claim; it does not publish it for you.
