@@ -51,6 +51,18 @@ TLS (Transport Layer Security), served by nginx with the system's OpenSSL (3.5.5
 - **Certificate:** Let's Encrypt, with an ECDSA (Elliptic Curve Digital Signature Algorithm) key,
   proved over HTTP-01 (a file served on port 80). `certbot.timer` renews it, and a hook reloads
   nginx afterwards. No email address was given to Let's Encrypt, so it sends no warnings.
+- **Connection counters, for the operator only.** nginx `stub_status` listens on
+  `127.0.0.1:8080`, so it cannot be reached from outside the machine, and has no log of its own.
+  It shows totals since nginx last restarted (open connections, connections accepted and handled,
+  requests), with no address, time or path. Read them over SSH:
+
+```bash
+ssh -i ~/.ssh/pq_control pqadmin@pq.quantum-clarity.com 'curl -s http://127.0.0.1:8080/stub_status'
+```
+
+  The first time you connect by name, compare the host key fingerprint with
+  [HOSTING.md](HOSTING.md) before you accept it.
+
 - **Session tickets are off**, so that visits do not resume earlier sessions.
 - Certificate logs are public, so the name is visible to anyone watching them.
 

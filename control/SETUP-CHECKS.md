@@ -57,6 +57,28 @@ and the predictions include a check that they reach the server holding this cert
 
 `certbot renew --dry-run --run-deploy-hooks` succeeded, and the nginx reload hook ran.
 
+## Change after the run: connection counters (2026-12-06)
+
+This is a change made after the pre-registered run of 2026-12-03/04, not a setup check. nginx's
+`stub_status` page was added on `127.0.0.1:8080`, so the operator can read connection totals over
+SSH (Secure Shell). Only `nginx.conf` changed:
+
+| File on the server | SHA-256 (Secure Hash Algorithm 256-bit) | Changed? |
+|--------------------|-------------------------------------------|----------|
+| `/etc/nginx/nginx.conf` | before `9f5dfcb09f243753d7eb8112bc1de91cdbc3925db03221e0c6699f48d42c09e4`, after `849aa5348e0da5744b3070ab91f6d8c06cb25f4b084c41caa1fdebb2f62e1017` | yes: one new server block |
+| `/etc/nginx/pq-tls/tls.conf` | `5c1751096c9b7f1e2b4ce3422fc26e5237cb6efbadae240ee2b3c22597de1957` | no |
+| `/var/www/pq/index.html` | `235d452d328d6bd7dbb7bce62cde3fad9f980d6bfeb44f864c351f439303f646` | no |
+
+The "before" file is the one in the repository at the time of the run; Git keeps it. Checked after
+a graceful reload (`nginx -t` first), from this machine and over SSH:
+
+- The new port listens on `127.0.0.1` only. No firewall rule mentions it.
+- A plain HTTP request to the public name for `/stub_status` got the usual port 80 redirect. One
+  connection attempt to port 8080 on the public address did not connect.
+- The counters read fine on the server. The access log stays off, and nothing was written to it.
+- No TLS setting changed and no TLS case was repeated. The page's statement about logging is
+  unchanged: the counters are totals, with no address, time or path.
+
 ## Raw output of `control/check.sh`
 
 ```
